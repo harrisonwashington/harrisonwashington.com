@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you requested could not be found on harrisonwashington.com."
+  path="/404"
+  noindex
+>
+  <section class="page-hero not-found">
+    <div class="wrap narrow">
+      <p class="eyebrow">Error 404</p>
+      <h1>Page not found</h1>
+      <p class="terminal-line" aria-hidden="true">
+        <span class="prompt">$</span> curl -I harrisonwashington.com<span
+          class="cursor">▊</span
+        >
+        <br />
+        <span class="output">HTTP/2 404 — that path doesn't exist (yet).</span>
+      </p>
+      <p class="lede">
+        The page you are looking for may have moved in the redesign. The
+        sections below cover everything the old site had, and then some.
+      </p>
+      <div class="btn-row not-found-actions">
+        <a class="btn btn-primary" href="/">Home</a>
+        <a class="btn btn-ghost" href="/experience">Experience</a>
+        <a class="btn btn-ghost" href="/consulting">Consulting</a>
+        <a class="btn btn-ghost" href="/contact">Contact</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .narrow {
+    max-width: 56rem;
+  }
+
+  .not-found {
+    padding-bottom: clamp(4rem, 10vw, 7rem);
+  }
+
+  .terminal-line {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    background: #050807;
+    border: 1px solid var(--border-strong);
+    border-radius: 0.75rem;
+    padding: 1.1rem 1.35rem;
+    margin-block: 1.75rem 2rem;
+    max-width: 34rem;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .prompt {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .output {
+    color: var(--text-muted);
+  }
+
+  .cursor {
+    color: var(--accent);
+  }
+
+  .not-found-actions {
+    margin-top: 2.5rem;
+  }
+</style>

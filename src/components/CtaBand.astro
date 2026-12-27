@@ -1,0 +1,25 @@
+---
+interface Props {
+  heading?: string;
+  body?: string;
+}
+
+const {
+  heading = 'Let’s talk about your endpoints, identity, or compliance.',
+  body = 'Whether you are hiring for a senior infrastructure role or need a consultant to modernize a Microsoft environment, the fastest way to reach me is email or the contact form.',
+} = Astro.props;
+---
+
+<section class="cta-band">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2>{heading}</h2>
+      <p>{body}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/contact">Get in touch</a>
+      <a class="btn btn-ghost" href="/experience">View experience</a>
+    </div>
+  </div>
+</section>

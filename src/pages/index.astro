@@ -1,0 +1,523 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { impactStories, metrics, site, specialties } from '../data/site';
+import { roles } from '../data/roles';
+import { services } from '../data/services';
+
+const featuredRoles = roles.filter((role) => role.featured);
+---
+
+<BaseLayout title={site.name} description={site.description} path="/">
+  <!-- ============================== HERO ============================== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{site.location}</p>
+        <h1>{site.name}</h1>
+        <p class="hero-title">{site.title}</p>
+        <p class="lede">
+          I help organizations secure and modernize Microsoft endpoints,
+          identity, and compliance — from Intune and Autopilot rollouts to
+          Purview data protection and field operations that can't go offline.
+        </p>
+        <div class="btn-row hero-actions">
+          <a class="btn btn-primary" href="/experience">View experience</a>
+          <a class="btn btn-ghost" href="/consulting">Discuss a project</a>
+        </div>
+        <p class="hero-secondary">
+          <a href={site.resumePath}>Resume (PDF)</a>
+          <span aria-hidden="true">·</span>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span aria-hidden="true">·</span>
+          <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </div>
+
+      <!-- Subtle command-line motif, evolved from the original terminal site -->
+      <div class="terminal" aria-hidden="true">
+        <div class="terminal-bar">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-amber"></span>
+          <span class="dot dot-green"></span>
+          <span class="terminal-title">harrison@sacramento: ~/modern-workplace</span>
+        </div>
+        <pre class="terminal-body"><code><span class="t-prompt">$</span> whoami
+<span class="t-out">senior infrastructure &amp; modern workplace engineer</span>
+
+<span class="t-prompt">$</span> focus --list
+<span class="t-out">microsoft-365  intune  entra-id  purview</span>
+<span class="t-out">endpoint-security  identity  compliance</span>
+
+<span class="t-prompt">$</span> status
+<span class="t-out">sacramento, ca · employers + consulting clients</span>
+<span class="t-prompt">$</span> <span class="t-cursor">▊</span></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ METRICS ============================ -->
+  <section class="metrics-section" aria-label="Selected results">
+    <div class="wrap">
+      <ul class="metrics">
+        {
+          metrics.map((metric) => (
+            <li>
+              <span class="metric-value">{metric.value}</span>
+              <span class="metric-label">{metric.label}</span>
+              <span class="metric-detail">{metric.detail}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========================== SPECIALTIES ========================== -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Specialties</p>
+        <h2>Microsoft endpoint, identity, and compliance — end to end</h2>
+        <p>
+          The through-line of my work: devices that provision themselves,
+          identities that are governed properly, and data that stays protected
+          in regulated environments.
+        </p>
+      </div>
+      <div class="grid grid-4">
+        {
+          specialties.map((specialty) => (
+            <article class="card">
+              <h3>{specialty.title}</h3>
+              <p>{specialty.summary}</p>
+              <ul>
+                {specialty.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= SELECTED IMPACT ======================== -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Selected impact</p>
+        <h2>Work with numbers attached</h2>
+        <p>
+          A few engagements that show how I operate — in institutional IT,
+          regulated environments, and the field.
+        </p>
+      </div>
+      <div class="grid grid-2">
+        {
+          impactStories.map((story) => (
+            <article class="card impact-card">
+              <p class="impact-kicker">{story.kicker}</p>
+              <h3>{story.title}</h3>
+              <p>{story.body}</p>
+              <ul class="tags">
+                {story.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================== PATHWAYS ============================ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Two ways to work with me</p>
+        <h2>Employers and consulting clients</h2>
+      </div>
+      <div class="grid grid-2">
+        <article class="card pathway">
+          <h3>For employers</h3>
+          <p>
+            Senior infrastructure and modern workplace roles where Microsoft
+            endpoint management, identity, and compliance are the job — not an
+            afterthought. Sacramento-based, with field and multi-site
+            experience across California.
+          </p>
+          <div class="btn-row pathway-actions">
+            <a class="btn btn-primary" href="/experience">Experience</a>
+            <a class="btn btn-ghost" href={site.resumePath}>Resume (PDF)</a>
+          </div>
+          <p class="pathway-note">
+            <a class="text-link" href={site.linkedin} target="_blank" rel="noopener noreferrer">
+              Connect on LinkedIn
+            </a>
+          </p>
+        </article>
+
+        <article class="card pathway">
+          <h3>For consulting clients</h3>
+          <p>
+            Through {site.consultingName}, I help small and mid-sized
+            organizations modernize Microsoft 365 and Intune, tighten endpoint
+            security and data compliance, and build networks that stay up —
+            including remote and field sites.
+          </p>
+          <div class="btn-row pathway-actions">
+            <a class="btn btn-primary" href="/consulting">Consulting services</a>
+            <a class="btn btn-ghost" href="/contact">Discuss a project</a>
+          </div>
+          <p class="pathway-note">
+            <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= EXPERIENCE PREVIEW ====================== -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Experience</p>
+        <h2>Recent roles</h2>
+        <p>
+          Institutional IT, security engineering, field operations, and an
+          independent consulting practice — running in parallel since 2022.
+        </p>
+      </div>
+
+      <ol class="timeline">
+        {
+          featuredRoles.map((role) => (
+            <li>
+              <div class="timeline-when">
+                <span>{role.dates}</span>
+              </div>
+              <div class="timeline-what">
+                <h3>
+                  {role.title} · {role.org}
+                </h3>
+                <p>{role.summary}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="section-more">
+        <a class="text-link" href="/experience">Full experience and skills</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================= CONSULTING PREVIEW ====================== -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{site.consultingName}</p>
+        <h2>Consulting services</h2>
+        <p>
+          Practical, hands-on engagements — assessed honestly, built properly,
+          and documented so your team can run them after I leave.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        {
+          services.map((service) => (
+            <article class="card">
+              <h3>{service.title}</h3>
+              <p>{service.summary}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="section-more">
+        <a class="text-link" href="/consulting">How consulting engagements work</a>
+      </p>
+    </div>
+  </section>
+
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(4rem, 10vw, 7rem) clamp(3.5rem, 8vw, 5.5rem);
+    background:
+      radial-gradient(64rem 32rem at 88% -12%, rgba(61, 220, 132, 0.13), transparent 62%),
+      radial-gradient(44rem 24rem at -10% 110%, rgba(61, 220, 132, 0.07), transparent 60%),
+      var(--bg);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2.5rem, 6vw, 4.5rem);
+    align-items: center;
+  }
+
+  .hero-title {
+    font-size: clamp(1.35rem, 3.4vw, 2rem);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    color: var(--accent-strong);
+    margin-block: 0.9rem 1.4rem;
+  }
+
+  .hero-actions {
+    margin-top: 2.25rem;
+  }
+
+  .hero-secondary {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    color: var(--text-faint);
+  }
+
+  .hero-secondary a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .hero-secondary a:hover {
+    color: var(--accent-strong);
+  }
+
+  /* Terminal panel — the subtle command-line motif */
+  .terminal {
+    background: #050807;
+    border: 1px solid var(--border-strong);
+    border-radius: 0.9rem;
+    box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.8rem 1.1rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+  }
+
+  .dot-red {
+    background: #e5534b;
+  }
+
+  .dot-amber {
+    background: #e8b93e;
+  }
+
+  .dot-green {
+    background: var(--accent);
+  }
+
+  .terminal-title {
+    margin-left: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .terminal-body {
+    margin: 0;
+    padding: 1.4rem 1.5rem 1.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--text);
+    overflow-x: auto;
+  }
+
+  .t-prompt {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .t-out {
+    color: var(--text-muted);
+  }
+
+  .t-cursor {
+    color: var(--accent);
+    animation: blink 1.15s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Metrics */
+  .metrics-section {
+    padding-block: clamp(2.25rem, 5vw, 3.25rem);
+    background: var(--bg-raised);
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .metrics li {
+    display: grid;
+    gap: 0.3rem;
+    align-content: start;
+  }
+
+  .metric-value {
+    font-family: var(--font-mono);
+    font-size: clamp(2.2rem, 5vw, 3.1rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .metric-label {
+    font-weight: 650;
+    line-height: 1.35;
+  }
+
+  .metric-detail {
+    color: var(--text-faint);
+    font-size: 0.925rem;
+    line-height: 1.45;
+  }
+
+  /* Impact */
+  .impact-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.7rem;
+  }
+
+  /* Pathways */
+  .pathway {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pathway-actions {
+    margin-top: 1.6rem;
+  }
+
+  .pathway-note {
+    margin-top: 1.25rem;
+  }
+
+  /* Timeline preview */
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    gap: 2rem;
+    padding-block: 1.6rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .timeline li:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .timeline-when {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent-strong);
+    padding-top: 0.2rem;
+  }
+
+  .timeline-what p {
+    color: var(--text-muted);
+    margin-top: 0.45rem;
+    max-width: 46rem;
+  }
+
+  .section-more {
+    margin-top: 2rem;
+  }
+
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-radius: 999px;
+    padding: 0.18rem 0.55rem;
+    vertical-align: 0.18em;
+    margin-left: 0.4rem;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 64rem) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .terminal {
+      max-width: 36rem;
+    }
+
+    .metrics {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 44rem) {
+    .timeline li {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+
+    .metrics {
+      gap: 1.75rem 1.25rem;
+    }
+
+    .terminal-body {
+      font-size: 0.82rem;
+      padding: 1.15rem 1.2rem 1.3rem;
+    }
+  }
+</style>

@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import { education, roles } from '../data/roles';
+import { skillGroups } from '../data/skills';
+---
+
+<BaseLayout
+  title="Experience"
+  description="Work experience of Harrison Washington: Microsoft 365, Intune, and Entra ID engineering; endpoint security and Purview compliance; field IT for wildland fire teams; and Washington-Systems consulting in Sacramento, CA."
+  path="/experience"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Experience</p>
+      <h1>Experience</h1>
+      <p class="lede">
+        Senior infrastructure and modern workplace engineering across
+        institutional IT, regulated environments, wildland fire field
+        operations, and independent consulting — based in Sacramento,
+        California.
+      </p>
+      <div class="btn-row hero-actions">
+        <a class="btn btn-primary" href={site.resumePath}>Download resume (PDF)</a>
+        <a
+          class="btn btn-ghost"
+          href={site.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn profile
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Work history</p>
+        <h2>Roles</h2>
+      </div>
+
+      <ol class="roles">
+        {
+          roles.map((role) => (
+            <li class="role">
+              <div class="role-when">
+                <span class="role-dates">{role.dates}</span>
+                {role.location && <span class="role-location">{role.location}</span>}
+              </div>
+              <div class="role-what">
+                <h3>
+                  {role.title} <span class="role-org">· {role.org}</span>
+                </h3>
+                <p class="role-summary">{role.summary}</p>
+                <ul class="role-highlights">
+                  {role.highlights.map((highlight) => (
+                    <li>{highlight}</li>
+                  ))}
+                </ul>
+                <ul class="tags">
+                  {role.tags.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Skills</p>
+        <h2>Tools of the trade</h2>
+        <p>
+          Grouped by discipline rather than dumped in a single list — the
+          Microsoft modern workplace stack first, because that is the core of
+          the work.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        {
+          skillGroups.map((group) => (
+            <article class="card">
+              <h3>{group.title}</h3>
+              <ul>
+                {group.skills.map((skill) => (
+                  <li>{skill}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Education</p>
+        <h2>Education</h2>
+      </div>
+      <p class="education">{education.degree}</p>
+      <p class="education-note">
+        Ongoing self-directed study in Microsoft cloud and endpoint
+        technologies — see
+        <a href="/learning">learning resources</a>.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Hiring for a senior infrastructure or modern workplace role?"
+    body="The resume has the details; the contact page has the fastest ways to reach me. Sacramento-based, experienced across institutional, regulated, and field environments."
+  />
+</BaseLayout>
+
+<style>
+  .hero-actions {
+    margin-top: 2.25rem;
+  }
+
+  .roles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+
+  .role {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    gap: 2.5rem;
+    padding-block: 2.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .role:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .role-when {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+    padding-top: 0.25rem;
+  }
+
+  .role-dates {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-strong);
+  }
+
+  .role-location {
+    color: var(--text-faint);
+    font-size: 0.925rem;
+  }
+
+  .role-org {
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .role-summary {
+    color: var(--text-muted);
+    margin-top: 0.6rem;
+    max-width: 48rem;
+  }
+
+  .role-highlights {
+    margin: 1.1rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+    color: var(--text-muted);
+    max-width: 48rem;
+  }
+
+  .role-highlights li {
+    padding-left: 1.35rem;
+    position: relative;
+  }
+
+  .role-highlights li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: var(--font-mono);
+  }
+
+  .education {
+    font-size: 1.3rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  .education-note {
+    color: var(--text-muted);
+    margin-top: 0.75rem;
+    max-width: 44rem;
+  }
+
+  @media (max-width: 44rem) {
+    .role {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+  }
+</style>
