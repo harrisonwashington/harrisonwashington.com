@@ -1,62 +1,137 @@
-# Harrison Washington - IT Specialist Portfolio
+# harrisonwashington.com — Astro site
 
-This repository contains the HTML code for Harrison Washington's IT Specialist portfolio. It showcases Harrison's work experiences, skills, and technical expertise in the field of Information Technology.
+Personal website of **Harrison Washington**, Senior Infrastructure & Modern
+Workplace Engineer in Sacramento, California. Serves two audiences: employers
+hiring for senior infrastructure / modern workplace roles, and consulting
+clients of Washington-Systems.
 
-## Table of Contents
+Built with [Astro](https://astro.build) as a fully static site and designed to
+deploy on [Netlify](https://www.netlify.com). No client-side JavaScript
+framework, no web fonts, no trackers — just HTML, CSS, and structured content
+data.
 
-- [Description](#description)
-- [Usage](#usage)
-- [Work Experience](#work-experience)
-- [Skills](#skills)
-- [Technologies](#technologies)
-- [Server Environments](#server-environments)
+## Run locally
 
-## Description
+Requires Node.js 18.17+ (developed on Node 24).
 
-This HTML document serves as Harrison Washington's online resume/portfolio, detailing his employment history, roles, responsibilities, and technical skills gained throughout his career in IT.
+```bash
+npm install     # install dependencies (astro + @astrojs/sitemap)
+npm run dev     # dev server with hot reload → http://localhost:4321
+npm run build   # production build → dist/
+npm run preview # serve the production build locally
+```
 
-## Usage
+### Or with Docker / Podman (no host Node.js needed)
 
-The HTML file can be viewed in any web browser to understand Harrison's work experience and technical proficiency in various IT domains.
+A `compose.yaml` is included. From this folder:
 
-## Work Experience
+```bash
+docker compose up   # or: podman compose up
+```
 
-- **Senior Technical Consultant & Owner** at Washington-Systems
-- **Information Technology Support Engineer** at Fivetran
-- **Information Technology Support Specialist** at Vode Lighting LLC
-- **Technology Help Desk Technician** at CalRecycle
+Then open http://localhost:4321. The project folder is bind-mounted, so
+edits on the host hot-reload; `node_modules` lives in a named volume.
+The port is bound to `127.0.0.1` only. Stop with Ctrl+C, then
+`docker compose down` / `podman compose down`. On SELinux systems, if
+Podman reports permission errors on the mount, change `.:/app` to
+`.:/app:Z` in `compose.yaml`. To run a production build in the container:
+`docker compose run --rm web sh -c "npm ci && npm run build"` (swap in
+`podman` as needed); `dist/` appears in this folder.
 
-Detailed descriptions of each work experience are provided within the HTML file.
+## Project structure
 
-## Skills
+```
+site/
+├── astro.config.mjs        # site URL + sitemap integration
+├── package.json
+├── public/                 # copied to dist/ verbatim
+│   ├── Harrison-Washington-Resume.pdf
+│   ├── favicon.svg         # HW monogram
+│   ├── og.png              # 1200×630 social sharing image
+│   ├── robots.txt
+│   ├── _redirects          # Netlify: .html variants → clean URLs (301)
+│   └── _headers            # Netlify: security + cache headers
+└── src/
+    ├── data/               # ← EDIT CONTENT HERE
+    │   ├── site.ts         # name, contact details, nav, metrics, specialties, impact stories
+    │   ├── roles.ts        # work history + education
+    │   ├── skills.ts       # grouped skills
+    │   ├── services.ts     # consulting services + process
+    │   └── resources.ts    # learning resources (27 links)
+    ├── components/
+    │   ├── Header.astro    # sticky header, CSS-only mobile nav (no JS)
+    │   ├── Footer.astro    # auto-updating copyright year
+    │   └── CtaBand.astro   # contact call-to-action band
+    ├── layouts/
+    │   └── BaseLayout.astro # SEO meta, canonical, Open Graph, JSON-LD
+    ├── pages/
+    │   ├── index.astro          # /
+    │   ├── experience.astro     # /experience
+    │   ├── consulting.astro     # /consulting
+    │   ├── about.astro          # /about
+    │   ├── learning.astro       # /learning
+    │   ├── contact.astro        # /contact (Netlify form)
+    │   ├── contact/thanks.astro # /contact/thanks (noindex)
+    │   └── 404.astro            # branded 404
+    └── styles/
+        └── global.css      # design system (dark green-black + terminal accents)
+```
 
-Harrison's skills include but are not limited to:
+## Editing content
 
-- SaaS Administration & Management
-- Networking (LAN/WAN, Cisco Meraki, pfSense)
-- Hypervisor Administration (Hyper-V)
-- Desktop Administration (macOS, Windows)
-- Customer Service
-- Asset Management
-- Remote Troubleshooting
+Almost everything a visitor reads lives in `src/data/*.ts` as plain
+structured data — no need to touch markup for routine updates:
 
-## Technologies
+- **Contact details, nav, headline metrics, specialties, impact stories** →
+  `src/data/site.ts`
+- **Add or edit a job** → `src/data/roles.ts` (set `featured: true` to also
+  show it in the homepage timeline)
+- **Skills** → `src/data/skills.ts`
+- **Consulting services / process** → `src/data/services.ts`
+- **Learning links** → `src/data/resources.ts` (one object per link)
+- **Resume** → replace `public/Harrison-Washington-Resume.pdf` (keep the
+  filename, or update `resumePath` in `src/data/site.ts`)
+- **Page copy** (hero, about narrative, etc.) → the matching file in
+  `src/pages/`
+- **Colors / type / spacing** → CSS variables at the top of
+  `src/styles/global.css`
 
-Throughout his roles, Harrison has worked with various technologies including:
+After editing, run `npm run build` to confirm everything still compiles.
 
-- Google Cloud Platform (GCP)
-- Microsoft Azure
-- Cisco Meraki
-- Ubiquiti
-- Jamf Pro
-- Active Directory
-- PowerShell
-- And more
+## Contact form (Netlify Forms)
 
-## Server Environments
+The `/contact` form is a [Netlify Form](https://docs.netlify.com/forms/setup/)
+(`name="contact"`, honeypot spam protection, inquiry-type select). It is
+**inert until the site is deployed to Netlify** with form detection enabled
+(Site settings → Forms → Enable form detection, then redeploy). Submissions
+then appear in the Netlify dashboard under **Forms**, where email
+notifications can be configured. The form posts to `/contact/thanks`.
 
-Harrison has practical experience with:
+Locally, submitting the form will not deliver anything — use the email link
+instead.
 
-- Linux (FreeNAS, CentOS, Fedora Server, Debian, Ubuntu)
-- Windows Server (Active Directory, Network Administration, File Management, etc.)
-- HomeLab (Windows Server 2019, Linux server lab env, FreeNAS Server)
+## Deploying to Netlify
+
+1. Push this `site/` directory to a Git repository (GitHub/GitLab/Bitbucket),
+   or drag-and-drop the `dist/` folder for a manual deploy.
+2. In Netlify, create/import the site with:
+   - **Build command:** `npm run build`
+   - **Publish directory:** `dist`
+   - **Base directory:** `site` (only if the repo root is the parent folder)
+3. Add the custom domain `www.harrisonwashington.com` and let Netlify
+   provision HTTPS. Keep the apex → `www` redirect so the canonical host
+   matches `site` in `astro.config.mjs`.
+4. Enable form detection (above) and redeploy once so the contact form
+   registers.
+5. Verify: `/about.html` redirects to `/about`, `/robots.txt` and
+   `/sitemap-index.xml` resolve, a bogus URL shows the branded 404, and a
+   test form submission lands in the Forms dashboard.
+
+## Design notes
+
+Hybrid direction: clean, credible professional layout with terminal accents
+evolved from the original black/green monospace site — monospace eyebrow
+labels (`~/ section`), green highlights, and a subtle terminal panel in the
+hero. Dark theme only, system font stacks, skip link, visible focus states,
+`prefers-reduced-motion` support, and a CSS-only mobile menu (zero required
+JavaScript).

@@ -1,0 +1,125 @@
+---
+import { nav, site } from '../data/site';
+
+// Auto-updating copyright year — computed at build time.
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <p class="footer-name">{site.name}</p>
+      <p class="footer-role">
+        {site.title} · {site.location}
+      </p>
+      <p class="footer-contact">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="footer-links">
+      <ul>
+        <li>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </li>
+        <li>
+          <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </li>
+        <li>
+          <a href={site.resumePath}>Resume (PDF)</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap footer-base">
+    <p>© {year} {site.name}. All rights reserved.</p>
+    <p class="footer-built">Built with Astro · Hosted on Netlify</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-raised);
+    padding-top: clamp(2.75rem, 6vw, 4rem);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2.5rem;
+    padding-bottom: 2.75rem;
+  }
+
+  .footer-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .footer-role {
+    color: var(--text-muted);
+    margin-top: 0.35rem;
+  }
+
+  .footer-contact {
+    margin-top: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+  }
+
+  .footer-nav ul,
+  .footer-links ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .footer-nav a,
+  .footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 550;
+  }
+
+  .footer-nav a:hover,
+  .footer-links a:hover {
+    color: var(--accent-strong);
+  }
+
+  .footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-block: 1.4rem 1.8rem;
+    color: var(--text-faint);
+    font-size: 0.9rem;
+  }
+
+  .footer-built {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 44rem) {
+    .footer-inner {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

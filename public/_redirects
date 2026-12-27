@@ -1,0 +1,11 @@
+# Netlify redirects — clean up legacy .html URL variants from the old
+# static site so each page has one canonical URL.
+# Format:  from  to  status
+/index.html        /            301
+/about.html        /about       301
+/contact.html      /contact     301
+/learning.html     /learning    301
+/experience.html   /experience  301
+/consulting.html   /consulting  301
+
+# Trailing-slash normalization is handled by Netlify/Astro directory output.

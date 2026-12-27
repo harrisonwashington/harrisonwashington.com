@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import { processSteps, services } from '../data/services';
+---
+
+<BaseLayout
+  title="Consulting — Washington-Systems"
+  description="Washington-Systems consulting by Harrison Washington in Sacramento, CA: Microsoft 365 and Intune modernization, endpoint security and Purview compliance, network and firewall design, and field operations support."
+  path="/consulting"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">{site.consultingName} · {site.location}</p>
+      <h1>Consulting</h1>
+      <p class="lede">
+        Through {site.consultingName}, I help small and mid-sized
+        organizations modernize Microsoft endpoints and identity, protect
+        sensitive data, and build networks that stay up — with the same
+        standards I bring to institutional and regulated environments.
+      </p>
+      <div class="btn-row hero-actions">
+        <a class="btn btn-primary" href="/contact">Discuss a project</a>
+        <a class="btn btn-ghost" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Services</p>
+        <h2>What I can build for you</h2>
+        <p>
+          Every service below comes from work I have actually delivered — as
+          an employee, a contractor, and an independent consultant since 2022.
+        </p>
+      </div>
+      <div class="grid grid-2">
+        {
+          services.map((service) => (
+            <article class="card">
+              <h3>{service.title}</h3>
+              <p>{service.summary}</p>
+              <ul>
+                {service.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Process</p>
+        <h2>How an engagement runs</h2>
+        <p>
+          No black boxes. You will know what is being changed, why, and how to
+          run it when the project is done.
+        </p>
+      </div>
+      <ol class="steps">
+        {
+          processSteps.map((step, index) => (
+            <li class="card step">
+              <span class="step-number">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <div class="section-head">
+        <p class="eyebrow">Working together</p>
+        <h2>Sacramento-based, field-tested</h2>
+      </div>
+      <div class="prose">
+        <p>
+          I am based in Sacramento, California, and work with organizations
+          locally and remotely. Field and multi-site work is a specialty, not
+          an exception: seasonal deployments with wildland fire incident
+          teams mean building connectivity and communications in places where
+          the infrastructure is whatever we bring with us.
+        </p>
+        <p>
+          Engagements range from focused projects — an Intune rollout, a
+          Purview data-protection implementation, a network rebuild — to
+          ongoing advisory and administration for teams without a full-time
+          infrastructure engineer. If you are not sure which you need, start
+          with a conversation; the assessment step exists for exactly that.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Have a Microsoft, network, or field-operations problem?"
+    body="Tell me what you are working with and what “fixed” looks like. I will reply with an honest read on scope and next steps."
+  />
+</BaseLayout>
+
+<style>
+  .hero-actions {
+    margin-top: 2.25rem;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+
+  .step-number {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.9rem;
+  }
+
+  .narrow {
+    max-width: 54rem;
+  }
+
+  .prose {
+    display: grid;
+    gap: 1.25rem;
+    color: var(--text-muted);
+    font-size: 1.125rem;
+    max-width: 46rem;
+  }
+
+  @media (max-width: 64rem) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 44rem) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

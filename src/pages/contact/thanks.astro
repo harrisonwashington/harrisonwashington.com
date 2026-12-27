@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+---
+
+<BaseLayout
+  title="Message sent"
+  description="Thank you for contacting Harrison Washington. Your message has been received."
+  path="/contact/thanks"
+  noindex
+>
+  <section class="page-hero thanks">
+    <div class="wrap narrow">
+      <p class="eyebrow">Contact</p>
+      <h1>Message sent</h1>
+      <p class="lede">
+        Thanks for reaching out — your message is on its way. I read
+        everything myself and will reply from
+        <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+      <div class="btn-row thanks-actions">
+        <a class="btn btn-primary" href="/">Back to home</a>
+        <a class="btn btn-ghost" href="/experience">View experience</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .narrow {
+    max-width: 56rem;
+  }
+
+  .thanks {
+    padding-bottom: clamp(4rem, 10vw, 7rem);
+  }
+
+  .thanks-actions {
+    margin-top: 2.5rem;
+  }
+</style>

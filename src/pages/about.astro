@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import { education } from '../data/roles';
+
+const principles = [
+  {
+    title: 'Secure by default',
+    body: 'The safe configuration should be the easy configuration. Compliance policies, conditional access, and data protection work best when nobody has to remember to turn them on.',
+  },
+  {
+    title: 'Automate the repeatable',
+    body: 'If a task happens twice, it gets a script, a policy, or a playbook. PowerShell, Ansible, and Autopilot exist so people can spend time on judgment, not repetition.',
+  },
+  {
+    title: 'Document for the next person',
+    body: 'Every system I build comes with runbooks and notes written for whoever inherits it — including future me, at 2 a.m., during an incident.',
+  },
+  {
+    title: 'Keep operations running',
+    body: 'Change is staged, tested, and reversible. In institutional IT and fire-season field operations alike, uptime during the transition matters as much as the destination.',
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="About Harrison Washington, a Sacramento-based senior infrastructure and modern workplace engineer working across Microsoft 365, Intune, Entra ID, endpoint security, compliance, and field operations."
+  path="/about"
+>
+  <section class="page-hero">
+    <div class="wrap narrow">
+      <p class="eyebrow">About</p>
+      <h1>About Harrison</h1>
+      <p class="lede">
+        I'm a Sacramento-based infrastructure and endpoint engineer. My work
+        sits where Microsoft modern workplace technology meets real-world
+        operations: institutional IT departments, regulated environments, and
+        wildland fire incident teams in the field.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <div class="prose">
+        <p>
+          The core of my practice is cloud-native Microsoft engineering —
+          Microsoft 365, Intune, Entra ID, and Azure — with a security and
+          compliance bent: Purview data protection, endpoint protection, and
+          identity governance in SOC 2, ISO 27001, and HIPAA environments. I
+          have migrated fleets from on-premises Active Directory to fully
+          Intune-managed devices, cut manual data classification by 94% with
+          automated PII scanning, and helped move more than 800 state
+          employees to remote work.
+        </p>
+        <p>
+          The other half of my career happens outside the data center. With
+          Initial Action Services, I deploy Starlink connectivity, PA and
+          livestreaming systems, and Microsoft Teams live events for wildland
+          fire incident management teams during seasonal deployments — work
+          where the network is whatever you can build on site, and it has to
+          work the first time.
+        </p>
+        <p>
+          Since 2022 I have also run {site.consultingName}, an independent
+          consulting practice helping small and mid-sized organizations with
+          Microsoft and Google cloud administration, network design, and
+          security hardening. Consulting keeps my engineering honest: small
+          organizations need solutions that are right-sized, documented, and
+          maintainable without a large IT staff.
+        </p>
+        <p>
+          I hold an {education.degree}, and I
+          keep a running list of the communities, channels, and podcasts I
+          learn from on the <a href="/learning">learning page</a>.
+        </p>
+      </div>
+
+      <div class="btn-row about-actions">
+        <a class="btn btn-primary" href="/experience">View experience</a>
+        <a class="btn btn-ghost" href={site.resumePath}>Resume (PDF)</a>
+        <a
+          class="btn btn-ghost"
+          href={site.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Principles</p>
+        <h2>How I work</h2>
+      </div>
+      <div class="grid grid-2">
+        {
+          principles.map((principle) => (
+            <article class="card">
+              <h3>{principle.title}</h3>
+              <p>{principle.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .narrow {
+    max-width: 56rem;
+  }
+
+  .prose {
+    display: grid;
+    gap: 1.35rem;
+    color: var(--text-muted);
+    font-size: 1.125rem;
+    max-width: 46rem;
+  }
+
+  .prose a {
+    font-weight: 600;
+  }
+
+  .about-actions {
+    margin-top: 2.5rem;
+  }
+</style>

@@ -1,0 +1,234 @@
+---
+import { nav, site } from '../data/site';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) =>
+  currentPath === href || currentPath.startsWith(`${href}/`);
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label={`${site.name} — home`}>
+      <span class="brand-mark" aria-hidden="true">HW</span>
+      <span class="brand-name">{site.name}</span>
+    </a>
+
+    {/* CSS-only mobile nav: a checkbox toggle, no JavaScript required. */}
+    <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-hidden="true" tabindex="-1" />
+    <label class="nav-button" for="nav-toggle">
+      <span class="nav-button-bars" aria-hidden="true"></span>
+      <span class="sr-only">Toggle navigation menu</span>
+    </label>
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class={isActive(item.href) ? 'is-active' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="nav-external">
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </li>
+        <li class="nav-external">
+          <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(7, 11, 9, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: var(--header-height);
+    position: relative;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .brand:hover {
+    color: var(--text);
+  }
+
+  .brand-mark {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-radius: 0.45rem;
+    padding: 0.32rem 0.45rem;
+    line-height: 1;
+  }
+
+  .site-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav a {
+    display: inline-block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: 0.975rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  .site-nav a:hover {
+    color: var(--text);
+    background: var(--surface-2);
+  }
+
+  .site-nav a.is-active {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+  }
+
+  .nav-external a {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--text-faint);
+  }
+
+  .nav-external a::after {
+    content: ' ↗';
+    font-size: 0.75em;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Mobile nav toggle (checkbox hack — zero JS) */
+  .nav-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .nav-button {
+    display: none;
+    cursor: pointer;
+    padding: 0.65rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 0.6rem;
+  }
+
+  .nav-button-bars,
+  .nav-button-bars::before,
+  .nav-button-bars::after {
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    background: var(--text);
+    position: relative;
+    transition: transform 180ms ease, opacity 180ms ease;
+  }
+
+  .nav-button-bars::before,
+  .nav-button-bars::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  .nav-button-bars::before {
+    top: -6px;
+  }
+
+  .nav-button-bars::after {
+    top: 6px;
+  }
+
+  .nav-toggle:focus-visible ~ .nav-button {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 56rem) {
+    .nav-button {
+      display: block;
+    }
+
+    .site-nav {
+      display: none;
+      position: absolute;
+      top: calc(100% + 1px);
+      left: calc(var(--gutter) * -1);
+      right: calc(var(--gutter) * -1);
+      background: var(--bg-raised);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem var(--gutter) 1.25rem;
+    }
+
+    .nav-toggle:checked ~ .site-nav {
+      display: block;
+    }
+
+    .nav-toggle:checked ~ .nav-button .nav-button-bars {
+      background: transparent;
+    }
+
+    .nav-toggle:checked ~ .nav-button .nav-button-bars::before {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .nav-toggle:checked ~ .nav-button .nav-button-bars::after {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .site-nav ul {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.15rem;
+    }
+
+    .site-nav a {
+      display: block;
+      padding: 0.8rem 0.9rem;
+      font-size: 1.05rem;
+    }
+  }
+</style>

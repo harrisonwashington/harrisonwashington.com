@@ -1,0 +1,24 @@
+# Local development with Docker or Podman — no Node.js install needed on the host.
+# From this folder (the one containing package.json):
+#   docker compose up        # or: podman compose up
+# Then open http://localhost:4321 — edits on the host hot-reload in the container.
+# Stop with Ctrl+C, then `docker compose down` / `podman compose down`.
+services:
+  web:
+    image: node:22-slim
+    working_dir: /app
+    ports:
+      # Bind to localhost only: reachable from this machine, not the network.
+      - "127.0.0.1:4321:4321"
+    volumes:
+      - .:/app
+      # Keep dependencies in a named volume so the host folder stays clean
+      # and platform-specific binaries never leak between host and container.
+      - node_modules:/app/node_modules
+    environment:
+      # Polling makes file watching reliable across bind mounts (esp. Windows).
+      - CHOKIDAR_USEPOLLING=true
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0 --port 4321"
+
+volumes:
+  node_modules:
