@@ -5,7 +5,7 @@
 # Stop with Ctrl+C, then `docker compose down` / `podman compose down`.
 services:
   web:
-    image: node:22-slim
+    image: node:24-slim
     working_dir: /app
     ports:
       # Bind to localhost only: reachable from this machine, not the network.
